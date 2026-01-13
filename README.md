@@ -43,13 +43,19 @@
 
 API: Open http://localhost:8080/tasks to view API
 
-#### 6. Run Auto Tests
+#### 6. Run Tests
 
 > go test ./...
 
 or 
 
 > go test -v ./...
+
+## Краткий список того, что покрыто
+
+[+] - Функциональные сценарии (через HTTP)
+[+] - Негативные и edge-кейсы
+[+] - Unit-тест (для handler немного и utils)
 
 
 # 📍 Test cases
