@@ -13,6 +13,15 @@ type Repo struct {
 	db *sqlx.DB
 }
 
+// Интерфейс, который описывает все методы репозитория
+type TaskRepository interface {
+	FindAllTasks() ([]model.Task, error)
+	FindTaskById(id int) (*model.Task, error)
+	Create(data model.CreateTaskData) (*model.Task, error)
+	Update(id int, data model.UpdateTaskData) (*model.Task, error)
+	Delete(id int) error
+}
+
 func NewTaskRepository(db *sqlx.DB) *Repo {
 	return &Repo{db: db}
 }

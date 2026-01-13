@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"example/Tasks-API-with-autotests/internal/task/model"
 	"example/Tasks-API-with-autotests/internal/task/repository"
+	"example/Tasks-API-with-autotests/internal/task/utils"
 	"log"
 	"net/http"
 	"strconv"
@@ -11,10 +12,10 @@ import (
 )
 
 type Handler struct {
-	store *repository.Repo
+	store repository.TaskRepository
 }
 
-func NewHandler(store *repository.Repo) *Handler {
+func NewHandler(store repository.TaskRepository) *Handler {
 	return &Handler{store: store}
 }
 func respondWithJSON(w http.ResponseWriter, statusCode int, payload interface{}) {
@@ -71,21 +72,8 @@ func (h *Handler) CreateTask(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if strings.TrimSpace(data.Title) == "" {
-		log.Println("Error in CreateTask: title is required")
-		respondWithError(w, http.StatusBadRequest, "Invalid request data")
-		return
-	}
-
-	if len(data.Title) < 3 {
-		log.Println("Error in CreateTask: title is too short")
-		respondWithError(w, http.StatusBadRequest, "Title is too short")
-		return
-	}
-
-	if len(data.Title) > 255 {
-		log.Println("Error in CreateTask: title is too long")
-		respondWithError(w, http.StatusBadRequest, "Title is too long")
+	if err := utils.ValidateTitle(data.Title); err != nil {
+		respondWithError(w, http.StatusBadRequest, err.Error())
 		return
 	}
 
